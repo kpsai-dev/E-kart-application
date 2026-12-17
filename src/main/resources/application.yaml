@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: Ekart
+
+  # SQL Server
+  datasource:
+    url: "jdbc:sqlserver://TNS-IT-DESKTOP\\SQLEXPRESS;databaseName=EkartDB;integratedSecurity=true;encrypt=true;trustServerCertificate=true"
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  # Hibernate / JPA
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  jwt:
+    secret: ${EKART_JWT_SECRET}
+    expiration-ms: 900000
