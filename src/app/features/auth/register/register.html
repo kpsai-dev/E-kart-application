@@ -1,0 +1,61 @@
+<div class="register-container">
+  <div class="register-card">
+    <h1>🛒 E-Kart</h1>
+    <p class="subtitle">Create your account</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <label for="username">Username</label>
+      <input id="username" type="text"
+             formControlName="username"
+             placeholder="Enter username" />
+      <small *ngIf="registerForm.controls.username.touched &&
+                    registerForm.controls.username.invalid">
+        Username is required.
+      </small>
+
+      <label for="email">Email</label>
+      <input id="email" type="email"
+             formControlName="email"
+             placeholder="Enter email" />
+      <small *ngIf="registerForm.controls.email.touched &&
+                    registerForm.controls.email.invalid">
+        Enter a valid email address.
+      </small>
+
+      <label for="mobileNumber">Mobile number</label>
+      <input id="mobileNumber" type="tel"
+             formControlName="mobileNumber"
+             placeholder="Enter mobile number" />
+      <small *ngIf="registerForm.controls.mobileNumber.touched &&
+                    registerForm.controls.mobileNumber.invalid">
+        Enter a valid 10-digit mobile number.
+      </small>
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+             formControlName="password"
+             placeholder="Create password" />
+      <small *ngIf="registerForm.controls.password.touched &&
+                    registerForm.controls.password.invalid">
+        Password must contain at least 8 characters.
+      </small>
+
+      <p *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+      </p>
+
+      <p *ngIf="successMessage" class="success-message">
+        {{ successMessage }}
+      </p>
+
+      <button type="submit" [disabled]="isLoading">
+        {{ isLoading ? 'Creating account...' : 'Register' }}
+      </button>
+    </form>
+
+    <p class="login-link">
+      Already have an account?
+      <a routerLink="/login">Login here</a>
+    </p>
+  </div>
+</div>

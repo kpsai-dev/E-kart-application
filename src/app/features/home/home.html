@@ -1,0 +1,62 @@
+<header class="navbar">
+  <h2>🛒 E-Kart</h2>
+  <span>Smart shopping, made simple</span>
+  <button type="button" (click)="loadProducts()">Refresh</button>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <h1>Welcome to E-Kart! 👋</h1>
+    <p>Everything you need, all in one place.</p>
+  </section>
+
+  <p *ngIf="loading">Loading products...</p>
+
+  <p *ngIf="errorMessage" class="error">
+    {{ errorMessage }}
+  </p>
+
+  <section *ngIf="categories.length > 0">
+    <h2>Shop by Category</h2>
+
+    <div class="category-grid">
+      <div class="category-card" *ngFor="let category of categories">
+        <span class="emoji">{{ category.emoji }}</span>
+        <h3>{{ category.name }}</h3>
+        <p>{{ category.description }}</p>
+        <span>{{ getProductsByCategory(category.id).length }} products</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="products-section">
+    <h2>All Products</h2>
+
+    <div class="product-grid" *ngIf="!loading">
+      <div class="product-card" *ngFor="let product of products">
+        <div class="product-emoji">
+          {{ product.category?.emoji || '🛍️' }}
+        </div>
+
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+
+        <h3>₹{{ product.price }} / {{ product.unit }}</h3>
+
+        <p *ngIf="product.available && product.stock > 0"
+           class="available">
+          In stock: {{ product.stock }}
+        </p>
+
+        <p *ngIf="!product.available || product.stock <= 0"
+           class="unavailable">
+          Out of stock
+        </p>
+      </div>
+    </div>
+
+    <p *ngIf="!loading && products.length === 0">
+      No products are available.
+    </p>
+  </section>
+</main>
